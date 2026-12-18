@@ -1,4 +1,4 @@
-local sharedItems = exports['qb-core']:GetShared('Items')
+local sharedItems = exports['ascend-base']:GetShared('Items')
 
 function NearTaxi(src)
     local ped = GetPlayerPed(src)
@@ -11,9 +11,9 @@ function NearTaxi(src)
     end
 end
 
-RegisterNetEvent('qb-taxi:server:NpcPay', function(_, hasReceivedBonus)
+RegisterNetEvent('ascend-taxi:server:NpcPay', function(_, hasReceivedBonus)
     local src = source
-    local Player = exports['qb-core']:GetPlayer(src)
+    local Player = exports['ascend-base']:GetPlayer(src)
     if Player.PlayerData.job.name == Config.jobRequired then
         if NearTaxi(src) then
             local payment = math.random(65, 105)
@@ -26,22 +26,22 @@ RegisterNetEvent('qb-taxi:server:NpcPay', function(_, hasReceivedBonus)
 
                 payment += tipAmount
                 if hasReceivedBonus then
-                    TriggerClientEvent('QBCore:Notify', src, string.format(Lang:t('info.tip_received'), tipAmount), 'primary', 5000)
+                    TriggerClientEvent('Ascend:Notify', src, string.format(Lang:t('info.tip_received'), tipAmount), 'primary', 5000)
                 else
-                    TriggerClientEvent('QBCore:Notify', src, Lang:t('info.tip_not_received'), 'primary', 5000)
+                    TriggerClientEvent('Ascend:Notify', src, Lang:t('info.tip_not_received'), 'primary', 5000)
                 end
             end
 
             if Config.Management then
-                exports['qb-banking']:AddMoney('taxi', payment, 'Customer payment')
+                exports['ascend-banking']:AddMoney('taxi', payment, 'Customer payment')
             else
                 Player.AddMoney('cash', payment, 'Taxi payout')
             end
 
             local chance = math.random(1, 100)
             if chance < 26 then
-                exports['qb-inventory']:AddItem(src, Config.Rewards, 1, false, false, 'qb-taxi:server:NpcPay')
-                TriggerClientEvent('qb-inventory:client:ItemBox', src, sharedItems[Config.Rewards], 'add')
+                exports['ascend-inventory']:AddItem(src, Config.Rewards, 1, false, false, 'ascend-taxi:server:NpcPay')
+                TriggerClientEvent('ascend-inventory:client:ItemBox', src, sharedItems[Config.Rewards], 'add')
             end
         else
             DropPlayer(src, 'Attempting To Exploit')
