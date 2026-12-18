@@ -183,7 +183,7 @@ local function GetDeliveryLocation()
                             SendNUIMessage({
                                 action = 'toggleMeter'
                             })
-                            TriggerServerEvent('qb-taxi:server:NpcPay', meterData.currentFare, NpcData.CrashCount == 0)
+                            TriggerServerEvent('ascend-taxi:server:NpcPay', meterData.currentFare, NpcData.CrashCount == 0)
                             PlayPedAmbientSpeechNative(NpcData.Npc, NpcData.CrashCount == 0 and Config.Advanced.Speech.Happy or Config.Advanced.Speech.Grateful, 'SPEECH_PARAMS_ALLOW_REPEAT')
                             meterActive = false
                             SendNUIMessage({
@@ -362,7 +362,7 @@ function TaxiGarage()
             header = Lang:t('menu.boss_menu'),
             txt = '',
             params = {
-                event = 'qb-bossmenu:client:forceMenu'
+                event = 'ascend-bossmenu:client:OpenMenu'
             }
         }
     end
@@ -371,10 +371,10 @@ function TaxiGarage()
         header = Lang:t('menu.close_menu'),
         txt = '',
         params = {
-            event = 'qb-menu:client:closeMenu'
+            event = 'ascend-menu:client:closeMenu'
         }
     }
-    exports['qb-menu']:openMenu(vehicleMenu)
+    exports['ascend-menu']:openMenu(vehicleMenu)
 end
 
 RegisterNetEvent('qb-taxi:client:TakeVehicle', function(data)
@@ -403,11 +403,11 @@ RegisterNetEvent('qb-taxi:client:TakeVehicle', function(data)
 end)
 
 function closeMenuFull()
-    exports['qb-menu']:closeMenu()
+    exports['ascend-menu']:closeMenu()
 end
 
 -- Events
-RegisterNetEvent('qb-taxi:client:DoTaxiNpc', function()
+RegisterNetEvent('ascend-taxi:client:DoTaxiNpc', function()
     if not PlayerJob.onduty then return end
     if whitelistedVehicle() then
         if not NpcData.Active then
@@ -535,7 +535,7 @@ RegisterNetEvent('qb-taxi:client:CancelTaxiNpc', function()
     end
 end)
 
-RegisterNetEvent('qb-taxi:client:toggleMeter', function()
+RegisterNetEvent('ascend-taxi:client:toggleMeter', function()
     local ped = PlayerPedId()
     if IsPedInAnyVehicle(ped, false) then
         if whitelistedVehicle() then
@@ -561,7 +561,7 @@ RegisterNetEvent('qb-taxi:client:toggleMeter', function()
     end
 end)
 
-RegisterNetEvent('qb-taxi:client:enableMeter', function()
+RegisterNetEvent('ascend-taxi:client:enableMeter', function()
     if meterIsOpen then
         SendNUIMessage({
             action = 'toggleMeter'
@@ -668,7 +668,7 @@ end)
 -- setup qb-target
 function setupTarget()
     CreateThread(function()
-        exports['qb-target']:SpawnPed({
+        exports['ascend-target']:SpawnPed({
             model = 'a_m_m_indian_01',
             coords = vector4(901.34, -170.06, 74.08, 228.81),
             minusOne = true,
@@ -806,7 +806,7 @@ function dropNpcPoly()
                     SendNUIMessage({
                         action = 'toggleMeter'
                     })
-                    TriggerServerEvent('qb-taxi:server:NpcPay', meterData.currentFare, NpcData.CrashCount == 0)
+                    TriggerServerEvent('ascend-taxi:server:NpcPay', meterData.currentFare, NpcData.CrashCount == 0)
                     PlayPedAmbientSpeechNative(NpcData.Npc, NpcData.CrashCount == 0 and Config.Advanced.Speech.Happy or Config.Advanced.Speech.Grateful, 'SPEECH_PARAMS_ALLOW_REPEAT')
                     meterActive = false
                     SendNUIMessage({
@@ -864,7 +864,7 @@ CreateThread(function()
                     local ped = PlayerPedId()
                     local vehicle = GetVehiclePedIsIn(ped, false)
                     if meterIsOpen then
-                        TriggerEvent('qb-taxi:client:toggleMeter')
+                        TriggerEvent('ascend-taxi:client:toggleMeter')
                         meterActive = false
                     end
                     TaskLeaveVehicle(PlayerPedId(), vehicle, 0)
