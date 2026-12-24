@@ -6,6 +6,7 @@ description 'Allows players to work as a taxi driver and pickup npcs around the 
 version '1.0.0'
 
 shared_scripts {
+    '@ascend-base/bridge/qb/names.lua', -- keep first
     '@ascend-base/shared/locale.lua',
     'locales/en.lua',
     'locales/*.lua',
@@ -30,3 +31,5 @@ files {
     'html/meter.html',
     'html/meter.js',
 }
+
+provide 'qb-taxijob'

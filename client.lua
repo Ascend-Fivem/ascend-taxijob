@@ -304,7 +304,7 @@ local function listenForVehicleDamage()
                 if vehicle and vehicle ~= 0 then
                     local currentHealth = GetEntityHealth(vehicle)
                     if currentHealth < Config.Advanced.MinCabHealth then
-                        TriggerEvent('qb-taxi:client:CancelTaxiNpc')
+                        TriggerEvent('ascend-taxi:client:CancelTaxiNpc')
                         return Ascend.Functions.Notify(Lang:t('error.broken_taxi'), 'error')
                     end
 
@@ -319,7 +319,7 @@ local function listenForVehicleDamage()
 
                         NpcData.CrashCount += 1
                         if NpcData.CrashCount >= Config.Advanced.MaxCrashesAllowed then
-                            TriggerEvent('qb-taxi:client:CancelTaxiNpc')
+                            TriggerEvent('ascend-taxi:client:CancelTaxiNpc')
                             return Ascend.Functions.Notify(Lang:t('error.ride_canceled'), 'error')
                         end
 
@@ -349,7 +349,7 @@ function TaxiGarage()
         vehicleMenu[#vehicleMenu + 1] = {
             header = v.label,
             params = {
-                event = 'qb-taxi:client:TakeVehicle',
+                event = 'ascend-taxi:client:TakeVehicle',
                 args = {
                     model = v.model
                 }
@@ -377,7 +377,7 @@ function TaxiGarage()
     exports['ascend-menu']:openMenu(vehicleMenu)
 end
 
-RegisterNetEvent('qb-taxi:client:TakeVehicle', function(data)
+RegisterNetEvent('ascend-taxi:client:TakeVehicle', function(data)
     local SpawnPoint = getVehicleSpawnPoint()
     if SpawnPoint then
         local coords = vector3(Config.CabSpawns[SpawnPoint].x, Config.CabSpawns[SpawnPoint].y, Config.CabSpawns[SpawnPoint].z)
@@ -501,7 +501,7 @@ RegisterNetEvent('ascend-taxi:client:DoTaxiNpc', function()
     end
 end)
 
-RegisterNetEvent('qb-taxi:client:CancelTaxiNpc', function()
+RegisterNetEvent('ascend-taxi:client:CancelTaxiNpc', function()
     if NpcData.Active then
         NpcData.Active = false
         NpcData.NpcTaken = false
@@ -615,7 +615,7 @@ CreateThread(function()
     end
 end)
 
-RegisterNetEvent('qb-taxijob:client:requestcab', function()
+RegisterNetEvent('ascend-taxijob:client:requestcab', function()
     TaxiGarage()
 end)
 
@@ -683,7 +683,7 @@ function setupTarget()
                 options = {
                     {
                         type = 'client',
-                        event = 'qb-taxijob:client:requestcab',
+                        event = 'ascend-taxijob:client:requestcab',
                         icon = 'fas fa-sign-in-alt',
                         label = '🚕 Request Taxi Cab',
                         job = jobRequired,
@@ -834,7 +834,7 @@ end
 
 function setupCabParkingLocation()
     local taxiParking = BoxZone:Create(vector3(908.62, -173.82, 74.51), 11.0, 38.2, {
-        name = 'qb-taxi',
+        name = 'ascend-taxi',
         heading = 55,
         --debugPoly=true
     })
